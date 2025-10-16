@@ -155,16 +155,16 @@ do_run_tests () {
     cp /dev/null $FILES
 
     for test in ${TESTS}; do
-	base=`basename $test .test`
+	base=$(basename $test .test)
 
         for fmt in ${TEST_FORMATS:-T}; do
-  	    for input in `echo ${SRCDIR}/${base}*.in`; do
+  	    for input in $(echo ${SRCDIR}/${base}*.in); do
 		if [ -f $input ]; then
-		    name=`basename $input .in`
+		    name=$(basename $input .in)
 		    ds=1
 		    grep '^#run' $input | while read comment data ; do
 			run_tests
-			ds=`expr $ds + 1`
+			ds=$(expr $ds + 1)
 		    done
 		fi
 	    done
@@ -202,19 +202,19 @@ do_accept () {
     mkdir -p ${SRCDIR}/saved
 
     for test in ${TESTS}; do
-	base=`basename $test .test`
-	base=`basename $base .c`
+	base=$(basename $test .test)
+	base=$(basename $base .c)
 
         for fmt in ${TEST_FORMATS:-T}; do
-	    for input in `echo ${SRCDIR}/${base}*.in`; do
+	    for input in $(echo ${SRCDIR}/${base}*.in); do
 		if [ -f $input ]; then
-		    name=`basename $input .in`
+		    name=$(basename $input .in)
 		    ds=1
 
 		    do_one_accept $test $fmt $name $ds $input
 
 		    grep '^#run' $input | while read comment data ; do
-			ds=`expr $ds + 1`
+			ds=$(expr $ds + 1)
 			do_one_accept $test $fmt $name $ds $input
 		    done
 		fi
@@ -367,7 +367,7 @@ do_accept_bins () {
 #
 # pa and xi tests do not work on linux yet
 #
-case `uname`-`basename $PWD` in
+case $(uname)-$(basename $PWD) in
     Linux-pa|Linux-xi) exit 0;;
 esac
 
@@ -408,7 +408,7 @@ case $verb in
     ;;
 
     run-all)
-        TESTS=`echo *test`
+        TESTS=$(echo *test)
         do_run_tests
     ;;
 
@@ -422,7 +422,7 @@ case $verb in
     ;;
 
     accept-all)
-        TESTS=`echo *test`
+        TESTS=$(echo *test)
         do_accept
     ;;
 
